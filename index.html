@@ -98,9 +98,24 @@ function stats(){
   return {medAlert,healthDue,abbyDue,abbyFood,receivable,payable,ongoing,monthDone,nextDeworm,minMed,attention:medAlert+healthDue};
 }
 function card(title,big,sub,cls=''){return `<div class="card ${cls}"><h3>${title}</h3><div class="big">${big}</div><div class="muted">${sub||''}</div></div>`}
-function renderCockpit(){const s=stats(); const abbySub=s.nextDeworm?`下次驱虫 ${daysUntil(s.nextDeworm.nextDate)} 天后`:'待添加驱虫日期';
+function cockpitSummary(s){
+  const notes = [];
+
+  if(s.medAlert > 0) notes.push(`💊 有 ${s.medAlert} 个药物库存需要关注`);
+  if(s.healthDue > 0) notes.push(`🏥 30天内有 ${s.healthDue} 个健康事项`);
+  if(s.abbyDue + s.abbyFood > 0) notes.push(`🐱 阿比有 ${s.abbyDue + s.abbyFood} 个事项要看一眼`);
+  if(s.receivable > 0) notes.push(`💰 待收 ${money(s.receivable)}`);
+  if(s.ongoing > 0) notes.push(`🎬 ${s.ongoing} 个项目推进中`);
+
+  if(notes.length === 0){
+    return '今日系统运行平稳。暂无高风险事项，舰长可以喘口气。';
+  }
+
+  return notes.join(' · ');
+}
+  function renderCockpit(){const s=stats(); const abbySub=s.nextDeworm?`下次驱虫 ${daysUntil(s.nextDeworm.nextDate)} 天后`:'待添加驱虫日期';
   $('#cockpit').innerHTML=`
-    <section class="hero"><div class="status"><div><h2>🚀 魏君帆驾驶舱</h2><p>自动摘要已上线。这里不放全部细节，只报：哪儿需要你看一眼。</p></div><span class="pill">${s.attention+s.abbyDue+s.abbyFood?'⚠️ 有待关注':'🟢 正常运行'}</span></div></section>
+    <section class="hero"><div class="status"><div><h2>🚀 魏君帆驾驶舱</h2><p>${cockpitSummary(s)}</p></div><span class="pill">${s.attention+s.abbyDue+s.abbyFood?'⚠️ 有待关注':'🟢 正常运行'}</span></div></section>
     <section class="grid">
       ${card('🏥 生命维持系统',`${s.attention} 个`,`药物预警 ${s.medAlert} · 30天内事项 ${s.healthDue}`)}
       ${card('🐱 阿比控制中心',s.abbyDue+s.abbyFood?`${s.abbyDue+s.abbyFood} 个`:'🟢',abbySub)}
