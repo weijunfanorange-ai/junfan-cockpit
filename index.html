@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1110" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="魏君帆驾驶舱" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>🚀 魏君帆驾驶舱</title>
+  <style>
+    :root{
+      --bg:#f7f4ed; --panel:#fffdf8; --ink:#1d2421; --muted:#778079;
+      --line:#e5ded1; --accent:#748b4f; --accent2:#a55d42; --shadow:0 14px 38px rgba(40,34,24,.10);
+      --danger:#b44436; --warn:#ad7a22; --ok:#4f8a56; --blue:#476b88;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1110; --panel:#111a18; --ink:#e8ece6; --muted:#8e9a93;
+      --line:#22302c; --accent:#92aa62; --accent2:#cc7c5b; --shadow:0 16px 50px rgba(0,0,0,.34);
+      --danger:#ff7a69; --warn:#e4ad4e; --ok:#7ed08a; --blue:#79a6c6;
+    }
+    *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",system-ui,sans-serif} body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    button,input,select,textarea{font:inherit} button{border:0;cursor:pointer;color:inherit} .app{max-width:760px;margin:0 auto;min-height:100vh;padding:18px 16px 92px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}.brand h1{margin:0;font-size:26px;letter-spacing:-.04em}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);font-size:13px}.iconbtn{width:42px;height:42px;border-radius:15px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .hero{padding:18px;border-radius:26px;background:linear-gradient(135deg,rgba(116,139,79,.18),rgba(165,93,66,.10)),var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:16px}.hero .status{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero h2{margin:0;font-size:20px}.hero p{margin:7px 0 0;color:var(--muted);line-height:1.45}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:15px;box-shadow:var(--shadow);min-height:116px}.card.wide{grid-column:1/-1}.card h3{margin:0 0 8px;font-size:16px}.big{font-size:24px;font-weight:800;letter-spacing:-.03em}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.list{display:flex;flex-direction:column;gap:10px}.item{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:13px;box-shadow:var(--shadow)}.item h4{margin:0 0 5px;font-size:16px}.item p{margin:2px 0;color:var(--muted);font-size:13px}.tag{display:inline-flex;padding:4px 8px;border-radius:999px;background:rgba(116,139,79,.14);color:var(--accent);font-size:12px;font-weight:700}.tag.red{background:rgba(180,68,54,.13);color:var(--danger)}.tag.yellow{background:rgba(173,122,34,.14);color:var(--warn)}.tag.blue{background:rgba(71,107,136,.14);color:var(--blue)}.tag.gray{background:rgba(120,120,120,.14);color:var(--muted)}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}.section-title h2{margin:0;font-size:20px}.add{background:var(--accent);color:white;border-radius:999px;padding:9px 13px;font-weight:800;box-shadow:0 10px 18px rgba(116,139,79,.22)}.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted)}.danger{background:var(--danger);color:white}.tabs{position:fixed;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(247,244,237,.78);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:50}[data-theme="dark"] .tabs{background:rgba(11,17,16,.78)}.tabbar{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.tab{padding:7px 2px;border-radius:16px;text-align:center;color:var(--muted);font-size:11px;background:transparent}.tab span{display:block;font-size:20px;margin-bottom:2px}.tab.active{background:var(--panel);color:var(--accent);box-shadow:var(--shadow)}
+    .page{display:none}.page.active{display:block}.split{display:grid;grid-template-columns:1fr;gap:12px}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.filter.active{background:var(--accent);color:white;border-color:var(--accent)}
+    dialog{border:0;border-radius:26px;padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:0 24px 80px rgba(0,0,0,.32);background:var(--panel);color:var(--ink)} dialog::backdrop{background:rgba(0,0,0,.35);backdrop-filter:blur(3px)}.modal{padding:18px}.modal h2{margin:0 0 12px}.form{display:grid;gap:10px}.form label{display:grid;gap:5px;color:var(--muted);font-size:13px}.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--bg);color:var(--ink);outline:none}.form textarea{min-height:88px;resize:vertical}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.actions button{padding:10px 14px;border-radius:14px}.primary{background:var(--accent);color:white}.empty{padding:22px;border:1px dashed var(--line);border-radius:22px;color:var(--muted);text-align:center}.tiny{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.link{color:var(--accent);text-decoration:none;font-weight:700}.fab{position:fixed;right:18px;bottom:86px;width:56px;height:56px;border-radius:22px;background:var(--accent);color:#fff;font-size:28px;box-shadow:0 18px 40px rgba(116,139,79,.32);z-index:40}
+    @media (min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.card.wide{grid-column:span 2}.split{grid-template-columns:1fr 1fr}.brand h1{font-size:31px}.app{padding-top:26px}}
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app">
+    <header class="top">
+      <div class="brand"><h1 id="pageTitle">🚀 魏君帆驾驶舱</h1><p>系统状态：运行正常 · 数据存本机 · 记得导出备份</p></div>
+      <button class="iconbtn" id="themeBtn" title="切换深色">◐</button>
+    </header>
+
+    <main id="cockpit" class="page active"></main>
+    <main id="health" class="page"></main>
+    <main id="abby" class="page"></main>
+    <main id="finance" class="page"></main>
+    <main id="projects" class="page"></main>
+  </div>
+
+  <button class="fab" id="quickAdd">＋</button>
+  <nav class="tabs"><div class="tabbar">
+    <button class="tab active" data-page="cockpit"><span>🚀</span>驾驶舱</button>
+    <button class="tab" data-page="health"><span>🏥</span>生命</button>
+    <button class="tab" data-page="abby"><span>🐱</span>阿比</button>
+    <button class="tab" data-page="finance"><span>💰</span>财政</button>
+    <button class="tab" data-page="projects"><span>🎬</span>项目</button>
+  </div></nav>
+
+  <dialog id="modal"><div class="modal"><h2 id="modalTitle"></h2><form id="form" class="form"></form><div class="actions"><button class="ghost" id="cancelBtn" type="button">取消</button><button class="primary" id="saveBtn" type="button">保存</button></div></div></dialog>
+
+<script>
+const STORAGE_KEY='junfan_os_v1';
+const todayISO=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const parseDate=d=>d?new Date(d+'T00:00:00'):null;
+const daysUntil=d=>{const x=parseDate(d); if(!x) return null; const now=new Date(); now.setHours(0,0,0,0); return Math.ceil((x-now)/86400000)};
+const money=n=>'¥'+Number(n||0).toLocaleString('zh-CN');
+const clamp=n=>Number.isFinite(n)?n:0;
+const defaultData={
+  health:[
+    {id:uid(),category:'疾病档案',name:'泌乳素瘤',date:'2026-06-02',status:'进行中',nextDate:'',value:'',unit:'',note:'基础档案'},
+    {id:uid(),category:'体重',name:'体重',date:todayISO(),status:'已完成',nextDate:'',value:'',unit:'kg',note:''}
+  ],
+  meds:[{id:uid(),name:'卡麦角林',stock:21,unit:'粒',weekly:3,warning:8,status:'当前服用',note:''}],
+  workouts:[{id:uid(),name:'练背',type:'力量',status:'进行中',video:'',goal:'先把背练起来',date:todayISO(),note:''}],
+  abby:[{id:uid(),category:'基础档案',name:'阿比',date:'',nextDate:'',value:'',unit:'',status:'正常',note:'红色阿比西尼亚公猫'}],
+  abbyInv:[{id:uid(),name:'即时换新粮',type:'主粮',stock:1,unit:'袋',warning:1,weekly:0,status:'快处理',note:''}],
+  finance:[{id:uid(),name:'待收款',type:'待收',amount:21000,status:'未完成',due:'',note:''}],
+  projects:[{id:uid(),name:'AI短片',category:'创作',status:'🔥进行中',stage:'第一版生成',next:'继续调画面',start:todayISO(),done:'',link:'',meaning:'建立自己的持续创作渠道',note:''}]
+};
+let data=load();let current='cockpit';let filterProject='全部';let editing=null;
+function load(){try{return {...defaultData,...JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')}}catch(e){return structuredClone(defaultData)}}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function medWeeks(m){return m.weekly>0?m.stock/m.weekly:0}
+function medStatus(m){return Number(m.stock)<=Number(m.warning)?'🔴 需要购买':'🟢 正常'}
+function invStatus(i){return Number(i.stock)<=Number(i.warning)?'🔴 需要补货':'🟢 正常'}
+function projectStatusClass(s){return s?.includes('已完成')?'blue':s?.includes('进行中')?'yellow':s?.includes('想做')?'gray':''}
+function stats(){
+  const medAlert=data.meds.filter(m=>Number(m.stock)<=Number(m.warning)).length;
+  const healthDue=data.health.filter(h=>h.nextDate && daysUntil(h.nextDate)!==null && daysUntil(h.nextDate)<=30 && h.status!=='已完成').length;
+  const abbyDue=data.abby.filter(a=>a.nextDate && daysUntil(a.nextDate)!==null && daysUntil(a.nextDate)<=30 && a.status!=='已完成').length;
+  const abbyFood=data.abbyInv.filter(i=>Number(i.stock)<=Number(i.warning)).length;
+  const receivable=data.finance.filter(f=>f.type==='待收'&&f.status!=='已完成').reduce((s,f)=>s+Number(f.amount||0),0);
+  const payable=data.finance.filter(f=>f.type==='待付'&&f.status!=='已完成').reduce((s,f)=>s+Number(f.amount||0),0);
+  const ongoing=data.projects.filter(p=>p.status?.includes('进行中')).length;
+  const now=new Date(); const ym=now.toISOString().slice(0,7);
+  const monthDone=data.projects.filter(p=>p.status?.includes('已完成') && (p.done||'').slice(0,7)===ym).length;
+  const nextDeworm=data.abby.filter(a=>a.category==='驱虫'&&a.nextDate).sort((a,b)=>parseDate(a.nextDate)-parseDate(b.nextDate))[0];
+  const minMed=data.meds.length?Math.min(...data.meds.map(m=>medWeeks(m)).filter(Boolean)):0;
+  return {medAlert,healthDue,abbyDue,abbyFood,receivable,payable,ongoing,monthDone,nextDeworm,minMed,attention:medAlert+healthDue};
+}
+function card(title,big,sub,cls=''){return `<div class="card ${cls}"><h3>${title}</h3><div class="big">${big}</div><div class="muted">${sub||''}</div></div>`}
+function renderCockpit(){const s=stats(); const abbySub=s.nextDeworm?`下次驱虫 ${daysUntil(s.nextDeworm.nextDate)} 天后`:'待添加驱虫日期';
+  $('#cockpit').innerHTML=`
+    <section class="hero"><div class="status"><div><h2>🚀 魏君帆驾驶舱</h2><p>自动摘要已上线。这里不放全部细节，只报：哪儿需要你看一眼。</p></div><span class="pill">${s.attention+s.abbyDue+s.abbyFood?'⚠️ 有待关注':'🟢 正常运行'}</span></div></section>
+    <section class="grid">
+      ${card('🏥 生命维持系统',`${s.attention} 个`,`药物预警 ${s.medAlert} · 30天内事项 ${s.healthDue}`)}
+      ${card('🐱 阿比控制中心',s.abbyDue+s.abbyFood?`${s.abbyDue+s.abbyFood} 个`:'🟢',abbySub)}
+      ${card('💰 财政大臣',money(s.receivable),`待收 · 待付 ${money(s.payable)}`)}
+      ${card('🎬 项目助燃器',`${s.ongoing} 个`,`项目推进中`)}
+      ${card('😌 战绩陈列室',`${s.monthDone} 项`,`本月已完成`, 'wide')}
+      ${card('💊 药物余量',s.minMed?`${s.minMed.toFixed(1)} 周`:'待添加',`最短剩余周数`, 'wide')}
+    </section>
+    <div class="section-title"><h2>🚨 需要我处理</h2></div>
+    <div class="list">${alerts().join('') || '<div class="empty">暂时没有高风险事项，舰长可以喘口气。</div>'}</div>
+    <div class="section-title"><h2>🔥 当前推进</h2></div>
+    <div class="list">${data.projects.filter(p=>p.status?.includes('进行中')).slice(0,3).map(projectItem).join('') || '<div class="empty">还没有进行中的项目。</div>'}</div>
+    <div class="section-title"><h2>备份</h2></div><div class="toolbar"><button class="ghost" onclick="exportData()">导出数据</button><label class="ghost">导入数据<input type="file" accept="application/json" style="display:none" onchange="importData(event)"></label><button class="ghost" onclick="resetDemo()">恢复示例</button></div>`}
+function alerts(){let arr=[];data.meds.forEach(m=>{if(Number(m.stock)<=Number(m.warning))arr.push(`<div class="item"><h4>💊 ${esc(m.name)}</h4><p><span class="tag red">需要购买</span> 当前库存 ${m.stock}${esc(m.unit)} · 预警值 ${m.warning}${esc(m.unit)}</p></div>`)});data.health.forEach(h=>{const d=daysUntil(h.nextDate); if(d!==null&&d<=30&&h.status!=='已完成')arr.push(`<div class="item"><h4>🏥 ${esc(h.name)}</h4><p><span class="tag yellow">${d>=0?d+'天后':'已过期'+Math.abs(d)+'天'}</span> ${esc(h.category)}</p></div>`)});data.abby.forEach(a=>{const d=daysUntil(a.nextDate); if(d!==null&&d<=30&&a.status!=='已完成')arr.push(`<div class="item"><h4>🐱 ${esc(a.name)}</h4><p><span class="tag yellow">${d>=0?d+'天后':'已过期'+Math.abs(d)+'天'}</span> ${esc(a.category)}</p></div>`)});data.abbyInv.forEach(i=>{if(Number(i.stock)<=Number(i.warning))arr.push(`<div class="item"><h4>🐱 ${esc(i.name)}</h4><p><span class="tag red">需要补货</span> ${i.stock}${esc(i.unit)}</p></div>`)});return arr}
+function renderHealth(){ $('#health').innerHTML=`${sectionHeader('🏥 生命维持系统','health')}
+  <div class="split"><div>${subHeader('健康管理','healthRecord')}${list(data.health,healthItem,'health')}</div><div>${subHeader('药物库存','med')}${list(data.meds,medItem,'med')}</div></div>
+  <div class="section-title"><h2>运动</h2><button class="add" onclick="openForm('workout')">＋ Add</button></div>${list(data.workouts,workoutItem,'workout')}`}
+function renderAbby(){ $('#abby').innerHTML=`${sectionHeader('🐱 阿比控制中心','abbyRecord')}
+  <div class="split"><div>${subHeader('阿比记录','abbyRecord')}${list(data.abby,abbyItem,'abbyRecord')}</div><div>${subHeader('阿比库存','abbyInv')}${list(data.abbyInv,abbyInvItem,'abbyInv')}</div></div>`}
+function renderFinance(){ $('#finance').innerHTML=`${sectionHeader('💰 财政大臣','finance')}
+  <section class="grid">${card('待收',money(stats().receivable),'未完成待收款')}${card('待付',money(stats().payable),'未完成待付款')}</section>
+  ${list(data.finance,financeItem,'finance')}`}
+function renderProjects(){ const filters=['全部','💡想做','🔥进行中','😌已完成','暂停']; const rows=data.projects.filter(p=>filterProject==='全部'||p.status===filterProject); $('#projects').innerHTML=`${sectionHeader('🎬 项目助燃器','project')}
+  <div class="filters">${filters.map(f=>`<button class="ghost filter ${filterProject===f?'active':''}" onclick="filterProject='${f}';render()">${f}</button>`).join('')}</div>
+  ${list(rows,projectItem,'project')}`}
+function sectionHeader(title,type){return `<div class="section-title"><h2>${title}</h2><button class="add" onclick="openForm('${type}')">＋ Add</button></div>`}
+function subHeader(title,type){return `<div class="section-title"><h2>${title}</h2><button class="add" onclick="openForm('${type}')">＋ Add</button></div>`}
+function list(rows,fn,type){return `<div class="list">${rows.length?rows.map(r=>fn(r,type)).join(''):`<div class="empty">这里还空着，点 Add 加一条。</div>`}</div>`}
+function controls(type,id){return `<div class="toolbar" style="margin-top:10px"><button class="ghost" onclick="openForm('${type}','${id}')">编辑</button><button class="ghost" onclick="removeItem('${type}','${id}')">删除</button></div>`}
+function healthItem(h){return `<div class="item"><div class="row"><h4>${esc(h.name)}</h4><span class="tag">${esc(h.category)}</span></div><p>${h.date||''} ${h.value?`· ${esc(h.value)}${esc(h.unit)}`:''}</p>${h.nextDate?`<p>下次：${h.nextDate}（${daysUntil(h.nextDate)}天）</p>`:''}<p>${esc(h.note||'')}</p>${controls('healthRecord',h.id)}</div>`}
+function medItem(m){const w=medWeeks(m);return `<div class="item"><div class="row"><h4>💊 ${esc(m.name)}</h4><span class="tag ${Number(m.stock)<=Number(m.warning)?'red':''}">${medStatus(m)}</span></div><p>库存 ${m.stock}${esc(m.unit)} · 每周 ${m.weekly}${esc(m.unit)}</p><p>剩余：<b>${w?w.toFixed(1):'—'} 周</b></p>${controls('med',m.id)}</div>`}
+function workoutItem(w){return `<div class="item"><div class="row"><h4>${esc(w.name)}</h4><span class="tag yellow">${esc(w.status)}</span></div><p>${esc(w.type)} · ${esc(w.goal||'')}</p>${w.video?`<p><a class="link" href="${esc(w.video)}" target="_blank">打开跟练视频</a></p>`:''}${controls('workout',w.id)}</div>`}
+function abbyItem(a){return `<div class="item"><div class="row"><h4>${esc(a.name)}</h4><span class="tag">${esc(a.category)}</span></div><p>${a.date||''} ${a.value?`· ${esc(a.value)}${esc(a.unit)}`:''}</p>${a.nextDate?`<p>下次：${a.nextDate}（${daysUntil(a.nextDate)}天）</p>`:''}<p>${esc(a.note||'')}</p>${controls('abbyRecord',a.id)}</div>`}
+function abbyInvItem(i){return `<div class="item"><div class="row"><h4>${esc(i.name)}</h4><span class="tag ${Number(i.stock)<=Number(i.warning)?'red':''}">${invStatus(i)}</span></div><p>${esc(i.type)} · 库存 ${i.stock}${esc(i.unit)} · 预警 ${i.warning}${esc(i.unit)}</p>${controls('abbyInv',i.id)}</div>`}
+function financeItem(f){return `<div class="item"><div class="row"><h4>${esc(f.name)}</h4><span class="tag ${f.type==='待收'?'blue':'yellow'}">${esc(f.type)}</span></div><p class="big">${money(f.amount)}</p><p>${esc(f.status)} ${f.due?`· 截止 ${f.due}`:''}</p><p>${esc(f.note||'')}</p>${controls('finance',f.id)}</div>`}
+function projectItem(p){return `<div class="item"><div class="row"><h4>${esc(p.name)}</h4><span class="tag ${projectStatusClass(p.status)}">${esc(p.status)}</span></div><p>${esc(p.category)} · ${esc(p.stage||'')}</p><p>下一步：${esc(p.next||'待定')}</p>${p.link?`<p><a class="link" href="${esc(p.link)}" target="_blank">成果链接</a></p>`:''}${controls('project',p.id)}</div>`}
+const schemas={
+ healthRecord:{title:'健康记录',table:'health',fields:[['category','分类','select',['体重','复查','就医','疾病档案','症状','保健品']],['name','名称'],['date','日期','date'],['status','状态','select',['进行中','已完成','待关注']],['nextDate','下次日期','date'],['value','数值'],['unit','单位'],['note','备注','textarea']]},
+ med:{title:'药物库存',table:'meds',fields:[['name','名称'],['stock','当前库存','number'],['unit','单位'],['weekly','每周消耗','number'],['warning','预警值','number'],['status','状态','select',['当前服用','暂停','备用']],['note','备注','textarea']]},
+ workout:{title:'运动',table:'workouts',fields:[['name','计划/活动名称'],['type','分类','select',['练背','瑜伽','抱石','徒步','核心','其他']],['status','状态','select',['想做','进行中','已完成']],['date','日期','date'],['goal','目标'],['video','视频链接','url'],['note','备注','textarea']]},
+ abbyRecord:{title:'阿比记录',table:'abby',fields:[['category','分类','select',['基础档案','体重','驱虫','疫苗','体检','看病','异常情况','保险']],['name','名称'],['date','日期','date'],['status','状态','select',['正常','进行中','已完成','待关注']],['nextDate','下次日期','date'],['value','数值'],['unit','单位'],['note','备注','textarea']]},
+ abbyInv:{title:'阿比库存',table:'abbyInv',fields:[['name','名称'],['type','分类','select',['主粮','零食','罐头','冻干','猫砂','药物','保健品']],['stock','库存','number'],['unit','单位'],['warning','预警值','number'],['weekly','每周消耗','number'],['status','状态','select',['正常','快处理','备用']],['note','备注','textarea']]},
+ finance:{title:'财政大臣',table:'finance',fields:[['name','项目'],['type','类型','select',['待收','待付','存款','股票','保险','周记账','支出']],['amount','金额','number'],['status','状态','select',['未完成','已完成','记录']],['due','截止日期','date'],['note','备注','textarea']]},
+ project:{title:'项目/成就',table:'projects',fields:[['name','项目名称'],['category','分类','select',['创作','职业','学习','健康','生活','副业']],['status','状态','select',['💡想做','🔥进行中','😌已完成','暂停']],['stage','当前阶段'],['next','下一步'],['start','开始日期','date'],['done','完成日期','date'],['link','成果链接','url'],['meaning','意义'],['note','备注','textarea']]}
+};
+function openForm(type,id=null){editing={type,id}; const schema=schemas[type]; const row=id?data[schema.table].find(x=>x.id===id):{}; $('#modalTitle').textContent=(id?'编辑':'新增')+' · '+schema.title; const form=$('#form'); form.innerHTML=schema.fields.map(([k,label,kind='text',opts])=>{const val=row?.[k]??''; if(kind==='select')return `<label>${label}<select name="${k}">${opts.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select></label>`; if(kind==='textarea')return `<label>${label}<textarea name="${k}">${esc(val)}</textarea></label>`; return `<label>${label}<input name="${k}" type="${kind}" value="${esc(val)}"></label>`}).join(''); $('#modal').showModal()}
+function saveForm(){const {type,id}=editing||{}; if(!type)return; const schema=schemas[type]; const fd=new FormData($('#form')); const obj={id:id||uid()}; schema.fields.forEach(([k,,kind])=>{let v=fd.get(k)||''; if(kind==='number')v=Number(v||0); obj[k]=v}); const arr=data[schema.table]; if(id){const i=arr.findIndex(x=>x.id===id); arr[i]={...arr[i],...obj}}else arr.unshift(obj); $('#modal').close(); save()}
+function removeItem(type,id){if(!confirm('确定删除这条吗？'))return; const table=schemas[type].table; data[table]=data[table].filter(x=>x.id!==id); save()}
+function render(){renderCockpit();renderHealth();renderAbby();renderFinance();renderProjects();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===current));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===current));$('#pageTitle').textContent={cockpit:'🚀 魏君帆驾驶舱',health:'🏥 生命维持系统',abby:'🐱 阿比控制中心',finance:'💰 财政大臣',projects:'🎬 项目助燃器'}[current]}
+function $(s){return document.querySelector(s)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{current=b.dataset.page;render()}); $('#cancelBtn').onclick=()=>$('#modal').close(); $('#saveBtn').onclick=saveForm; $('#quickAdd').onclick=()=>openForm(current==='health'?'healthRecord':current==='abby'?'abbyRecord':current==='finance'?'finance':current==='projects'?'project':'project'); $('#themeBtn').onclick=()=>{const t=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=t;localStorage.setItem('junfan_theme',t)}; document.body.dataset.theme=localStorage.getItem('junfan_theme')||'light';
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='魏君帆驾驶舱备份-'+todayISO()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=JSON.parse(r.result);save();alert('导入成功')}catch(err){alert('导入失败：文件不对')}};r.readAsText(f)}
+function resetDemo(){if(confirm('会覆盖当前本机数据，确定吗？')){data=structuredClone(defaultData);save()}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}render();
+</script>
+</body>
+</html>
